@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Can I retire early? (UK)</title>
+<meta name="claude:search" content="A simple UK early retirement planner. Enter ISA savings, private pension, State Pension and other income to see a confidence level overall and for each phase of retirement. A FIRE-style phased retirement calculator.">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef4f6;--card:#fff;--ink:#12343b;--mute:#52707a;--line:#cbdbe0;--sea:#0f7c86;--sun:#e9a100;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0c2228;--card:#12303a;--ink:#e8f4f5;--mute:#9cbcc3;--line:#295059;--sea:#4cc4cc;--sun:#ffbe2e}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0c2228;--card:#12303a;--ink:#e8f4f5;--mute:#9cbcc3;--line:#295059;--sea:#4cc4cc;--sun:#ffbe2e}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:20px;display:grid;gap:24px}
+h1{font-size:2rem;margin:0;line-height:1.15}h2{font-size:1.15rem;margin:20px 0 8px}h2:first-child{margin-top:0}
+p{margin:6px 0}.mute{color:var(--mute);font-size:.9rem}
+@media(min-width:760px){.cols{display:grid;grid-template-columns:320px 1fr;gap:28px;align-items:start}}
+section{background:var(--card);border-radius:14px;padding:18px;margin-bottom:20px;min-width:0}
+label{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:8px 0}
+.ph{border-top:1px solid var(--line);padding:10px 0}.ph b{float:right}meter{width:100%}button{font:inherit;padding:8px 12px;margin:6px 0;border:0;border-radius:6px;background:var(--sea);color:var(--card);cursor:pointer}input,select{width:110px;font:inherit;padding:7px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+:focus-visible{outline:3px solid var(--sun)}
+#score{font-size:1.5rem;font-weight:700;line-height:1.25}
+#dots{display:grid;grid-template-columns:repeat(20,1fr);gap:5px;margin:14px 0}
+#dots i{aspect-ratio:1;border-radius:50%;border:2px solid var(--line)}
+#dots i.on{background:var(--sun);border-color:var(--sun)}
+svg{width:100%;height:auto;display:block}svg text{fill:var(--mute);font-size:12px}
+ul{padding:0;list-style:none;margin:0}li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+main{grid-template-columns:minmax(0,1fr);width:100%;overflow-wrap:anywhere}
+main *{min-width:0;max-width:100%}
+label>span{min-width:0}
+input,select,textarea{font-size:16px}
+input:not([type=radio]),select{flex:0 1 110px}
+input[type=month]{flex-basis:170px;-webkit-appearance:none;appearance:none}
+#dots{gap:3px}
+@media(min-width:760px){.cols{grid-template-columns:320px minmax(0,1fr)}}
+@media(max-width:480px){main{padding:10px;gap:14px}section{padding:12px;margin-bottom:12px}h1{font-size:1.6rem}}
+#key,#ikey{display:flex;flex-wrap:wrap;gap:4px 14px}
+.sum{margin:22px 0 0;padding-top:14px;border-top:3px solid var(--line)}.sum li{padding:6px 0}
+#dash{border:3px solid var(--line)}#dh{font-size:2rem;font-weight:700;line-height:1.2;margin:0}
+.bar{position:relative;height:18px;background:var(--line);border-radius:9px;margin:10px 0 22px}.bar i{display:block;height:100%;border-radius:9px}.bar b{position:absolute;left:90%;top:-4px;height:26px;border-left:3px solid var(--ink)}.bar small{position:absolute;right:0;top:22px}
+#dph{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#dph div{border-top:8px solid;padding-top:4px;font-size:.85rem;line-height:1.3}
+#dnext{border-left:6px solid var(--sun);padding-left:10px;margin:14px 0}summary{cursor:pointer;font-weight:700;padding:10px 0}
+#upd{position:fixed;left:16px;right:16px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:608px;margin:0 auto;font-size:1.1rem;font-weight:700;padding:14px;z-index:20;box-shadow:0 4px 16px #0006}#upd[hidden]{display:none}body{padding-bottom:80px}
+.notes{list-style:disc;padding-left:18px;margin:8px 0}.notes li{display:list-item;border:0;padding:2px 0}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Can I retire early?</h1><p class="mute">UK planner (England, Wales or Northern Ireland tax). Use today’s money. The starting figures are examples.</p></header>
+<section id="dash" aria-live="polite"><p class="mute">Am I on track?</p><p id="dh">Calculating…</p><p id="dsub"></p><p id="warn"></p><div id="dbar"></div><p id="dnext"></p><p class="mute" id="dmon"></p></section>
+<section><h2>Your three phases</h2><ul class="mute notes"><li>All amounts are in today’s money.</li><li><b>Typical:</b> the middle result. Half of futures do better and half do worse.</li><li><b>Poor markets:</b> a bad run. 9 in 10 futures do better than this.</li><li><b>End</b> = start + money coming in + growth − spending − tax.</li><li>Pension pots are shown before tax. You may pay tax when you take money out.</li><li>State Pension is included once you reach your State Pension age.</li><li>Care costs are not included. See “If care is needed later”.</li></ul><div id="phs"></div></section>
+<section><details id="needbox"><summary>How much do I need?</summary><ul class="mute notes"><li>The money needed at the start of each phase for a 90 in 100 chance.</li><li>The Bridge: ISAs and savings only, to last until your pension opens.</li><li>Later phases: all pots, to last to the end of your plan.</li><li>Don’t add the amounts together. Each later one is already part of the one before.</li><li>Assumes your money is split between pots, and between you, as expected.</li></ul><div id="needout" aria-live="polite"></div></details></section>
+<section><h2>Your money over time</h2><p id="key"></p><svg id="chart" viewBox="0 0 360 250" role="img" aria-label="ISAs, savings and pensions by age"></svg><p id="tip" aria-live="polite"></p><p class="mute">Bars: typical markets. Red dashed line: poor markets, where 9 in 10 futures do better. Today’s money. 1, 2 and 3 are your phases.</p></section>
+<h2>Your figures</h2>
+<form id="f" onsubmit="return false"><section id="mode"><label><span><input type="radio" name="m" value="1" style="width:auto" checked> Single</span><span><input type="radio" name="m" value="2" style="width:auto"> Married couple</span></label></section><div id="p0"></div><div id="p1" hidden></div><section id="home"></section></form>
+<section><details><summary>Monthly check</summary><p id="status" style="font-size:1.3rem;font-weight:700"></p><p id="why"></p><svg id="prog" viewBox="0 0 360 180" role="img" aria-label="Actual money against plan"></svg><p class="mute">Teal: your plan. Red dashes: weak markets. Gold dots: what you actually have.</p>
+<div id="checkin" hidden><details><summary>Add this month’s figures</summary><label>Month<input type="month" id="month"></label><div id="fields"></div><label>Total paid in since last check, incl. employer<input type="number" min="0" id="paid"></label><button type="button" id="savecheck">Save check</button></details></div>
+<label>Tell me to act if confidence falls below<input type="number" id="minc" value="75" min="0" max="100"></label><button type="button" id="saveplan">Save as my plan</button>
+<details><summary>Where is my data? Back up or restore</summary><p class="mute">It is saved only in this browser on this device. It is not stored in the page file. Clearing browser data deletes it. The backup is plain text containing your finances, so keep it private.</p><textarea id="backup" rows="3" style="width:100%" aria-label="Backup text"></textarea><button type="button" id="copy">Copy backup</button> <button type="button" id="restore">Restore from pasted backup</button><p id="bmsg"></p></details>
+<p class="mute">For the years before you stop work. The plan line assumes typical returns and 3% inflation.</p></details></section>
+<section><details><summary>If care is needed later</summary><ul id="care"></ul><p class="mute">£1,500 a week for one person for the last 5 years. Not part of your score. Excludes your home, council or NHS help.</p></details></section>
+<p class="mute">An estimate, not financial advice. 10,000 market futures (comparisons under “What would help” use 2,000, and the money figures on the chart use 5,000); other savings grow 1% a year above inflation; typical yearly growth after inflation and fees: cautious 1.5%, balanced 3%, adventurous 4%, with more ups and downs for higher growth (planning judgements, not an official standard). During The Bridge its mix applies to ISAs; locked pensions and Lifetime ISAs keep the saving-years mix. After private pension access, money is taken from pensions up to the tax-free Personal Allowance, then savings and ISAs, then more pension. 25% of pension withdrawals is tax-free (up to £268,275 each); other taxable income uses 2026/27 bands, assumed to rise with inflation. The high-earner loss of Personal Allowance, Marriage Allowance, tax on savings interest, and the death of a partner are not modelled. Lifetime ISA: £4,000 a year at most, 25% bonus until age 50, untouched until 60 (earlier withdrawal for retirement costs 25%). You must open one before 40, and it closes to new savers from April 2029. A mortgage payoff comes out of that year’s lump sum, then savings, then ISAs; if these are not enough, that future counts as a failure. A lump sum arrives in the year you stop work and moves into ISAs as yearly allowance permits.</p>
+</main>
+<button type="button" id="upd" hidden>Update my results</button>
+<script>
+const P=[["age","Age",35,33],["ret","Stop work at",55,55],["pay","Take-home pay, monthly",3200,2400],["Stocks and shares ISA (£20,000 a year, shared with LISA)"],["isa","Balance now",30000,10000],["isam","Added monthly",300,150],["Other savings (cash and accounts)"],["sav","Balance now",10000,5000],["savm","Added monthly",100,50],["lump","Lump sum coming in when you stop work, after tax",0,0],["mort","Mortgage to pay off at the same time",0,0],["Lifetime ISA"],["lisa","Balance now",0,0],["lisam","You add monthly (max £333)",0,0],["Private pension (defined contribution)"],["dc","Pot now",60000,30000],["dcm","Added monthly, all sources",500,300],["dcb","Extra once a year (e.g. bonus)",0,0],["acc","Access from age",57,57],["State Pension"],["sp","Yearly forecast",12548,12548],["spa","Starts at age",68,68],["Other yearly income, before tax"],["db","Defined benefit pension",0,0],["dba","Starts at age",65,65],["rent","Rental or other",0,0],["renta","Starts at age",55,55]];
+const H=[["spend","Spending now, monthly",2300,3600],["need","Retirement spending, monthly",2000,3000],["end","Plan to age",95,95],["slow","Elderly Retirement starts at age",75,75],["pct","Spending then, % of retirement figure",100,100]];
+const $=i=>document.getElementById(i);
+let S={};try{S=JSON.parse(localStorage.getItem('ukplan2'))||{}}catch(e){}
+const inp=(id,l,v)=>`<label>${l}<input type="number" min="0" inputmode="numeric" id="${id}" value="${Number.isFinite(S[id])?S[id]:v}"></label>`;
+[0,1].forEach(i=>$('p'+i).innerHTML=`<section><label>Name<input id="name${i}" maxlength="20"></label>`+P.map(r=>r[1]?inp(r[0]+i,r[1],r[2+i]):`<h2>${r[0]}</h2>`).join('')+'</section>');
+let mode=S.mode==2?2:1;
+const homeHTML=()=>$('home').innerHTML='<h2>Household</h2>'+H.map(r=>inp(r[0],r[1],r[1+mode])).join('')+'<h2>Investment mix</h2>'+[['risk','Saving years'],['r1','The Bridge'],['r2','Full Retirement'],['r3','Elderly Retirement']].map(([id,l])=>{const v=[0,1,2].includes(S[id])?S[id]:[0,1,2].includes(S.risk)?S.risk:1;return`<label>${l}<select id="${id}">${['Cautious','Balanced','Adventurous'].map((t,i)=>`<option value="${i}"${i===v?' selected':''}>${t}</option>`).join('')}</select></label>`}).join('')+'<p class="mute">Cautious: mostly bonds and cash. Balanced: about 60% shares. Adventurous: mostly shares.</p>';
+homeHTML();
+[0,1].forEach(i=>$('name'+i).value=S['name'+i]||'Person '+(i+1));
+if([0,1,2].includes(S.risk))$('risk').value=S.risk;
+document.querySelector(`[name=m][value="${mode}"]`).checked=true;
+let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;
+const Z=Array.from({length:10000},()=>Float32Array.from({length:100},()=>Math.sqrt(-2*Math.log(rnd()))*Math.cos(6.283*rnd())));
+const B=[[12570,0],[50270,.2],[125140,.4],[1e12,.45]];
+const tax=i=>B.reduce((t,[top,r],k)=>t+r*Math.max(0,Math.min(i,top)-(k?B[k-1][0]:0)),0);
+// pension withdrawal needed to receive `net`, given other income t; f = taxable share
+function gross(net,t,f){let g=0;for(const[top,r]of B){if(t>=top)continue;const k=1-f*r,room=(top-t)/f;if(net<=room*k)return g+net/k;net-=room*k;g+=room;t=top}return g}
+// monthly retirement spending at person 1’s age
+const spendAt=(h,age)=>h.need*(age>=h.slow?h.pct/100:1);
+function sim(ps,h,N=2000,flat,rec,o){
+ const MIX=[[.015,.07],[.03,.11],[.04,.16]];
+ const n=Math.min(100,Math.max(...ps.map(p=>h.end-p.age)));
+ const when=k=>Math.min(...ps.map(p=>Math.max(p[k]-p.age,p.ret-p.age)));
+ const start=Math.min(...ps.map(p=>p.ret-p.age)),a=Math.min(n,when('acc')),b=Math.min(n,Math.max(a,h.slow-ps[0].age));
+ const years=Array.from({length:n},(_,y)=>{let cash=0,add=0,adds=0,room=0,lump=0,work=0;
+  let pay=0,spn=0,oth=0;
+  const q=ps.map(p=>{const age=p.age+y,w=age<p.ret;if(age===p.ret)lump+=p.lump-p.mort;const o=(age>=p.spa?p.sp:0)+(age>=p.dba?p.db:0)+(age>=p.renta?p.rent:0);
+   const l=w&&age<50&&(p.lisa>0||p.age<40)?Math.min(4000,12*p.lisam):0;
+   const isa=w?Math.min(12*p.isam,20000-l):0;room+=20000-l-isa;
+   if(w){work++;cash+=12*(p.pay-p.isam-p.savm)-l;add+=isa;adds+=12*(p.isam+p.savm)-isa}
+   cash+=o-tax(o);const keep=o?1-tax(o)/o:0,sp=age>=p.spa?p.sp:0;spn+=sp*keep;oth+=(o-sp)*keep;if(w)pay+=12*(p.pay-p.isam-p.savm)-l;
+   return{o,l:l*1.25,d:w?12*p.dcm+p.dcb:0,open:!w&&age>=p.acc,lo:age>=60}});
+  const all=work==ps.length,gap=all?0:12*(work?h.spend:spendAt(h,ps[0].age+y))-cash;
+  return{pay:Math.max(0,pay),spn,oth,target:12*(work?h.spend:spendAt(h,ps[0].age+y)),q,add,adds,room,lump,gap,ph:y<a?0:y<b?1:2}});
+ const out={I:[],S:[],D:[],L:[],T:[],A:[]};for(const k in out)out[k]=Array.from({length:n+1},()=>new Float32Array(N));
+ const alive=Array(n+1).fill(0);
+ const fail=[0,0,0];let ok=0;
+ for(let j=0;j<N;j++){const z=flat===undefined?Z[j]:Array(100).fill(flat);let I=ps.reduce((t,p)=>t+p.isa,0),C=ps.reduce((t,p)=>t+p.sav,0),sold=0;const D=ps.map(p=>p.dc),L=ps.map(p=>p.lisa),free=ps.map(()=>268275),bad=[0,0,0];
+  const log=y=>{if(rec){(rec.bal||(rec.bal=[]))[y]={D:D.slice(),L:L.slice()}}const d=D.reduce((a,v)=>a+v),l=L.reduce((a,v)=>a+v);out.I[y][j]=I;out.S[y][j]=C;out.D[y][j]=d;out.L[y][j]=l;out.T[y][j]=I+C+d+l;out.A[y][j]=I+C;if(!y||!bad[years[y-1].ph])alive[y]++};log(0);
+  years.forEach((x,y)=>{if(o&&y===o.y){I=o.I;C=o.S;o.D.forEach((v,i)=>{D[i]=v;L[i]=o.L[i]});bad.fill(0);sold=0}
+   const grow=k=>{const[m,sd]=MIX[k??h.risk];return Math.exp(Math.log(1+m)+sd*z[y])},r=grow(y<start?h.risk:y<a?h.r1:y<b?h.r2:h.r3),rp=y<a?grow(h.risk):r;I=I*r+x.add;C=C*1.01+x.adds;
+   C+=x.lump;sold=Math.max(0,sold+x.lump);
+   if(C<0){const u=Math.min(I,-C);I-=u;C+=u;if(C<-1){bad[x.ph]=1}C=0}
+   const move=Math.max(0,Math.min(sold,C,x.room));C-=move;I+=move;sold-=move;
+   x.q.forEach((q,i)=>{D[i]=D[i]*rp+q.d;L[i]=L[i]*rp+q.l});
+   let need=x.gap;
+   const avail=Math.max(0,C)+I+D.reduce((a,v,i)=>a+(x.q[i].open?v:0),0)+L.reduce((a,v,i)=>a+(x.q[i].lo?v:0),0);
+   let pen=0,used=0;
+   if(need<0)C-=need;
+   else{
+    const t=x.q.map(q=>q.o),F=i=>free[i]>0?.75:1;
+    const draw=(i,g,net)=>{const f=F(i);D[i]-=g;free[i]-=g*(1-f);t[i]+=g*f;need-=net;pen+=net};
+    x.q.forEach((q,i)=>{if(q.open){const g=Math.max(0,Math.min(D[i],need,(12570-q.o)/F(i)));draw(i,g,g)}});
+    const before=need;
+    let u=Math.max(0,Math.min(C,need));C-=u;need-=u;u=Math.min(I,need);I-=u;need-=u;
+    x.q.forEach((q,i)=>{if(q.lo){u=Math.min(L[i],need);L[i]-=u;need-=u}});
+    used=before-need;
+    for(let pass=0;pass<2;pass++){const can=x.q.map((q,i)=>i).filter(i=>x.q[i].open&&D[i]>0),share=need/can.length;
+     if(share>0)for(const i of can){const g=gross(share,t[i],F(i)),take=Math.min(D[i],g);draw(i,take,share*take/g)}}
+    if(need>1)bad[x.ph]=1}
+   if(rec&&y>=Math.min(...ps.map(p=>p.ret-p.age))){const fixed=x.pay+x.spn+x.oth,k=Math.min(1,x.target/(fixed||1));rec.push({y,avail,target:x.target,v:[x.pay*k,x.spn*k,x.oth*k,pen,used,Math.max(0,need)]})}
+   log(y+1)});
+  bad.forEach((v,k)=>fail[k]+=v);if(!bad.includes(1))ok++}
+ for(const k in out){const M=Math.min(N,5000),s=out[k].map(v=>v.subarray(0,M).sort());if(k==="T")out.low=s.map(v=>v[M/10|0]);if(k==="A")out.lowA=s.map(v=>v[M/10|0]);out[k]=s.map(v=>v[M/2|0])}
+ return{c:Math.round(100*ok/N),ph:fail.map(v=>Math.round(100-100*v/N)),alive:alive.map(v=>Math.round(100*v/N)),n,start,a,b,...out}
+}
+const short=v=>'£'+new Intl.NumberFormat('en-GB',{notation:'compact',maximumFractionDigits:1}).format(v);
+const num=v=>'£'+Math.round(v).toLocaleString('en-GB');
+const li=(a,b)=>`<li><span>${a}</span><b>${b}</b></li>`;
+const esc=t=>t.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';');
+function run(quick){
+ const val=id=>Math.max(0,+$(id).value),save={mode,risk:+$('risk').value,r1:+$('r1').value,r2:+$('r2').value,r3:+$('r3').value};
+ [0,1].forEach(i=>{save['name'+i]=$('name'+i).value;P.forEach(r=>{if(r[1])save[r[0]+i]=val(r[0]+i)})});
+ H.forEach(r=>save[r[0]]=val(r[0]));
+ try{localStorage.setItem('ukplan2',JSON.stringify(save))}catch(e){}
+ $('p1').hidden=mode<2;
+ if(quick)return;
+ const ps=[0,1].slice(0,mode).map(i=>Object.fromEntries([['name',esc(save['name'+i]||'Person '+(i+1))],...P.filter(r=>r[1]).map(r=>[r[0],save[r[0]+i]])])),h=save;
+ if(!ps.every(p=>p.age>=16&&p.ret>=p.age&&h.end>p.ret&&h.end<=110)){$('dh').textContent='Check your ages';['dsub','dbar','dnext','dmon'].forEach(i=>$(i).innerHTML='');['warn','phs','chart','tip','care'].forEach(i=>$(i).innerHTML='');return}
+ const r=sim(ps,h,10000),c=r.c;track(c);
+ const look=v=>v>=90?['✅','On track','#2e9e5b']:v>=75?['⚠️','Nearly there','#e9a100']:['❌','Not on track yet','#d6453d'];
+ const [ic,word,col]=look(c);$('dh').textContent=ic+' '+word;
+ $('dsub').innerHTML=`Your money lasts in <b>${c} of 100</b> possible futures.`;
+ $('dbar').innerHTML=`<div class="bar"><i style="width:${c}%;background:${col}"></i><b></b><small>Aim: 90</small></div>`;
+ $('dnext').textContent='Finding your best next step…';
+ $('dmon').textContent=M?'Monthly check: '+$('status').textContent:'Save your plan under Monthly check to track progress.';
+ $('warn').innerHTML=ps.filter(p=>p.lisam&&!p.lisa&&p.age>=40).map(p=>p.name+': too old to open a Lifetime ISA, so it is left out.').concat(ps.filter(p=>12*p.isam+Math.min(4000,12*p.lisam)>20000).map(p=>p.name+': ISA saving is over £20,000 a year, so the extra goes to other savings.'),ps.filter(p=>12*p.dcm+p.dcb>60000).map(p=>p.name+': pension saving is over the £60,000 annual allowance; check the tax charge.')).join('<br>')+(ps.some(p=>p.mort)?'<br>Mortgage payoff: check your retirement spending leaves out the monthly mortgage payments.':'');
+ const path=[],t1=sim(ps,h,1,0,path);
+ const TYPES=[['I','ISA'],['S','Savings'],['L','Lifetime ISA'],['D','Pension']];
+ $('phs').innerHTML=[['The Bridge',r.start,r.a],['Full Retirement',r.a,r.b],['Elderly Retirement',r.b,r.n]].map(([t,x,y],k)=>{if(y<=x)return'';
+  const rows=path.filter(e=>e.y>=x&&e.y<y),sum=fn=>rows.reduce((a,e)=>a+fn(e),0),spend=sum(e=>e.target)/(rows.length||1)/12,[ic,word,col]=look(r.ph[k]);
+  const open=TYPES.filter(([key])=>k>0||key==='I'||key==='S'||(key==='L'&&ps[0].age+x>=60)),has=([key])=>t1[key][x]>500||t1[key][y]>500;
+  const list=a=>a.filter(has).map(([key,n])=>li(n,short(t1[key][x])+' → '+short(t1[key][y]))).join('');
+  const locked=list(TYPES.filter(t=>!open.includes(t)));
+  const all=i=>open.reduce((a,[key])=>a+t1[key][i],0),start=all(x),years=rows.length||1;
+  const one=ps.reduce((a,p)=>{const w=p.ret-p.age;return a+(w>=x&&w<y?p.lump-p.mort:0)},0);
+  const early=r.ph[k]<90?r.alive.findIndex((v,i)=>i>x&&i<=y&&v<90):-1;
+  return`<div class="sum" style="border-color:${col}"><b>${k+1}. ${t}</b><br><span class="mute">Age ${ps[0].age+x} to ${ps[0].age+y}${mode>1?' ('+ps[0].name+'’s age)':''}${mode>1&&k===0?'<br>Starts when '+(ps[0].ret-ps[0].age===ps[1].ret-ps[1].age?'you both stop':(ps[0].ret-ps[0].age<ps[1].ret-ps[1].age?ps[0].name:ps[1].name)+' stops')+' work':''}</span><p><b>${ic} ${word}</b><br>Money lasts to age ${ps[0].age+y} in ${r.ph[k]} of 100 futures</p><ul>`+(k?li('Starting amount',short(start))+(one?li(one>0?'Lump sum added':'Mortgage paid off',short(Math.abs(one))):''):li(one?'Starting amount, after lump sum or mortgage':'Starting amount',short(Math.max(0,start+one))))+li('Spending a month',num(spend))+li('Ending amount, typical',short(all(y)))+li('Ending amount, poor markets',short(k?r.low[y]:r.lowA[y]))+'</ul>'+(early>0?`<p class="mute">In a poor case, money runs short in this phase from around age ${ps[0].age+early-1}${k===0&&r.a<r.n?`, until more money opens up at ${ps[0].age+y}`:''}.</p>`:'')+(k?'<p><b>By type: start → end</b></p><ul>'+list(open)+'</ul>':'')+(locked?'<p><b>Not yet available: still building</b></p><ul>'+locked+'</ul>':'')+'</div>'}).join('');
+ let already=0;if(mode<2)for(let i=Math.max(0,r.n-5);i<r.n;i++)already+=12*spendAt(h,ps[0].age+i);
+ const extra=Math.max(0,1500*52*Math.min(5,r.n)-already),left=r.I[r.n]+r.S[r.n]+r.D[r.n]+r.L[r.n];
+ $('care').innerHTML=li('Extra cost beyond your plan',num(extra))+li('Typical money left at the end',num(left))+li('<b>Additional funding needed</b>',num(Math.max(0,extra-left)));
+ const T=t1.T,top=Math.max(...T,1000),mag=10**Math.floor(Math.log10(top/4)),step=[5,2.5,2,1].map(n=>n*mag).find(v=>v<=top/4),max=Math.ceil(top/step)*step,w=300/(r.n+1),X=i=>52+i*w,Y=v=>210-v/max*185,age=i=>ps[0].age+i;
+ let g=Array.from({length:Math.round(max/step)+1},(_,k)=>k*step).map(v=>`<line x1="52" x2="352" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="46" y="${Y(v)+4}" text-anchor="end">${!v?'£0':v<1e6?'£'+v/1000+'k':'£'+v/1e6+'m'}</text>`).join('');
+ // smallest value from lo..hi that passes, or null
+ const least=(hi,ok,gap)=>{if(!ok(hi))return null;let lo=0;while(hi-lo>gap){const m=(lo+hi)/2;ok(m)?hi=m:lo=m}return hi};
+ let done=false;
+ const drawNeed=()=>{done=true;$('needout').innerHTML=[['The Bridge',r.start,r.a],['Full Retirement',r.a,r.b],['Elderly Retirement',r.b,r.n]].map(([t,x,y],k)=>{if(y<=x)return'';
+  const bal=path.bal[x],I=t1.I[x],C=t1.S[x],d=t1.D[x],L=bal.L;
+  const have=k?I+C+d+t1.L[x]:I+C,one=ps.reduce((a,p)=>a+(p.ret-p.age===x?p.lump-p.mort:0),0);
+  const at=v=>{const m=have>1?v/have:0;
+   if(!k)return{y:x,I:have>1?I*m:v,S:C*m,D:bal.D,L};
+   return{y:x,I:I*m,S:C*m,D:have>1?bal.D.map(q=>q*m):bal.D.map(()=>v/mode),L:L.map(q=>q*m)}};
+  const found=least(2e7,v=>{const s=sim(ps,h,1000,undefined,undefined,at(v));return(k?s.c:s.ph[0])>=90},2000);
+  const need=found===null?null:Math.max(0,found+one),exp=Math.max(0,have+one),gap=need===null?1:need-exp;
+  let extra='';
+  if(!k&&gap>0&&x>0){const who=ps.reduce((b,p,i)=>p.ret-p.age>ps[b].ret-ps[b].age?i:b,0);
+   const add=least(20000,v=>sim(ps.map((p,i)=>i===who?{...p,isam:p.isam+v}:p),h,1000).ph[0]>=90,10);
+   extra=add===null?li('Saving alone is unlikely to close this','Try stopping later'):li('Extra ISA or savings a month'+(mode>1?' ('+ps[who].name+')':''),num(Math.ceil(add/10)*10))}
+  return`<div class="sum"><b>${k+1}. ${t}</b> <span class="mute">at age ${ps[0].age+x}</span><ul>`+li('Needed',need===null?'Over £20m':short(need))+li('Typically expected',short(exp))+li(gap>0?'❌ Short by':'✅ Spare',need===null?'–':short(Math.abs(gap)))+extra+'</ul></div>'}).join('')};
+ $('needout').innerHTML='';
+ $('needbox').ontoggle=()=>{if($('needbox').open&&!done){$('needout').innerHTML='<p>Calculating…</p>';setTimeout(drawNeed,50)}};
+ if($('needbox').open)setTimeout(drawNeed,50);
+ const POT=[['I','ISA','#e9a100'],['S','Savings','#8a9ba0'],['L','Lifetime ISA','#9b6ad6'],['D','Pension','#0f8f9a']];
+ const parts=i=>POT.map(([k,n,col])=>[n,col,t1[k][i]]);
+ $('key').innerHTML=POT.filter(([k])=>t1[k].some(v=>v>500)).map(([k,n,col])=>`<span><span style="color:${col}">■</span> ${n}</span>`).join('');
+ for(let i=0;i<=r.n;i++){let base=0;parts(i).forEach(([n,col,v])=>{base+=v;g+=`<rect x="${X(i)}" y="${Y(base)}" width="${w*.8}" height="${v/max*185}" fill="${col}"/>`});if(age(i)%10==0)g+=`<text x="${X(i)+w/2}" y="226" text-anchor="middle">${age(i)}</text>`}
+ [r.start,r.a,r.b,r.n].forEach((x,k,all)=>{if(k<3&&all[k+1]>x)g+=`<line x1="${X(x)}" x2="${X(x)}" y1="14" y2="210" stroke="var(--ink)" opacity=".4"/><text x="${X(x)+3}" y="13">${k+1}</text>`});
+ g+=`<text x="202" y="244" text-anchor="middle">${mode>1?ps[0].name+'’s age':'Your age'}</text>`+Array.from({length:r.n+1},(_,i)=>`<rect data-i="${i}" x="${X(i)}" y="14" width="${w}" height="196" fill="transparent"/>`).join('');
+ g+=`<polyline points="${r.low.map((v,i)=>X(i)+w*.4+','+Y(v))}" fill="none" stroke="#d6453d" stroke-width="2.5" stroke-dasharray="5 3" pointer-events="none"/>`;
+ $('key').innerHTML+='<span><b style="color:#d6453d">- - -</b> Poor markets (total)</span>';
+ $('chart').innerHTML=g;$('tip').textContent='Tap a year to see the figures.';
+ $('chart').onclick=e=>{const i=e.target.getAttribute('data-i');if(i!==null)$('tip').innerHTML=`<b>Age ${age(+i)}: ${short(T[+i])}</b> typical, ${short(r.low[+i])} in poor markets<br>`+parts(+i).filter(p=>p[2]>0).map(p=>p[0]+' '+short(p[2])).join(', ')};
+ const sum=k=>ps.reduce((t,p)=>t+p[k],0),spare=sum('pay')-h.spend-sum('isam')-sum('savm')-sum('lisam');
+ if(spare<0)$('warn').innerHTML+=`<br>Your monthly spending and saving are ${num(-spare)} more than your take-home pay.`;
+ t=setTimeout(()=>{
+ const shift=k=>ps.map(p=>({...p,ret:Math.max(p.age,p.ret+k)}));
+ let best=null,lo=-Math.min(...ps.map(p=>p.ret-p.age)),hi=Math.min(20,...ps.map(p=>h.end-1-p.ret));
+ const ok=k=>sim(shift(k),h).c>=90;
+ if(hi>=lo&&ok(hi)){while(lo<hi){const mid=Math.floor((lo+hi)/2);ok(mid)?hi=mid:lo=mid+1}best=shift(lo).map(p=>(mode>1?p.name+' ':'Age ')+p.ret).join(', ')}
+  const opts=[['Stop work 2 years later',sim(shift(2),h).c],['Save £200 more a month in your ISA',sim(ps.map((p,i)=>i?p:{...p,isam:p.isam+200}),h).c],['Plan to spend £200 less a month in retirement',sim(ps,{...h,need:h.need-200}).c]].sort((x,y)=>y[1]-x[1]);
+ $('dnext').innerHTML=c>=90?'<b>Next:</b> keep saving as planned and check again next month.':`<b>Biggest single help:</b> ${opts[0][0]}. Score goes from about ${c} to ${opts[0][1]}.`+(best?`<br>To reach 90, stop work at: ${best}.`:'');
+ },50);
+}
+$('f').addEventListener('input',e=>{if(e.target.name=='m'){mode=+e.target.value;const risk=$('risk').value;H.forEach(r=>S[r[0]]=Math.max(0,+$(r[0]).value));['risk','r1','r2','r3'].forEach(k=>S[k]=+$(k).value);homeHTML();$('risk').value=risk}run(true);$('upd').hidden=false});
+$('f').addEventListener('focusin',e=>{if(e.target.type=='number')e.target.select()});
+$('upd').onclick=()=>{const b=$('upd');b.textContent='Calculating…';b.disabled=true;setTimeout(()=>{run();b.hidden=true;b.disabled=false;b.textContent='Update my results';$('dash').scrollIntoView()},60)};$('dh').textContent='Calculating…';let t=setTimeout(run,50);
+// ---- monthly check ----
+let M=null,score=null,armed=false;
+const valid=m=>m&&/^\d{4}-\d\d$/.test(m.start)&&m.pots&&Array.isArray(m.log);
+try{const m=JSON.parse(localStorage.getItem('uktrack'));if(valid(m))M=m}catch(e){}
+const store=()=>{try{localStorage.setItem('uktrack',JSON.stringify(M));return true}catch(e){return false}};
+const KEYS=[['isa','ISA'],['sav','Other savings'],['lisa','Lifetime ISA'],['dc','Pension']];
+const nowMonth=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')};
+const months=(a,b)=>(b.slice(0,4)-a.slice(0,4))*12+(b.slice(5)-a.slice(5));
+const people=()=>[0,1].slice(0,mode);
+const read=id=>Math.max(0,+$(id).value||0);
+function snapshot(){
+ const pots={inv:0,cash:0,inAdd:0,cashAdd:0};
+ people().forEach(i=>{const l=Math.min(4000/12,read('lisam'+i))*(read('age'+i)<50?1.25:1);
+  pots.inv+=read('isa'+i)+read('lisa'+i)+read('dc'+i);pots.cash+=read('sav'+i);
+  pots.inAdd+=read('isam'+i)+l+read('dcm'+i)+read('dcb'+i)/12;pots.cashAdd+=read('savm'+i)});
+ return pots}
+function expected(m){
+ const k=+$('risk').value,[r,sd]=[[.015,.07],[.03,.11],[.04,.16]][k],p=M.pots;
+ const grow=(b,c,y)=>{const g=Math.pow(y,1/12),f=Math.pow(g,m);return b*f+c*(f-1)/(g-1)};
+ const inv=grow(p.inv,p.inAdd,Math.exp(Math.log(1+r))),cash=grow(p.cash,p.cashAdd,1.01),infl=Math.pow(1.03,m/12);
+ return{mid:(inv+cash)*infl,weak:(inv*Math.exp(-1.28*sd*Math.sqrt(m/12))+cash)*infl}}
+function prefill(){const month=$('month').value||nowMonth(),prev=M.log.filter(x=>x.month<month).pop(),gap=Math.max(1,months(prev?prev.month:M.start,month)||1);$('paid').value=Math.round((M.pots.inAdd+M.pots.cashAdd)*gap)}
+function track(c){
+ if(c!==undefined)score=c;
+ $('checkin').hidden=!M;
+ $('saveplan').textContent=armed?'Tap again to replace your saved plan':M?'Replace my saved plan':'Save as my plan';
+ if(!M){$('status').textContent='Save your plan to start checking your progress each month.';$('why').textContent='';$('prog').innerHTML='';return}
+ $('fields').innerHTML=people().map(i=>KEYS.map(([k,n])=>`<label>${mode>1?esc($('name'+i).value)+': ':''}${n}<input type="number" min="0" id="now_${k}${i}" value="${read(k+i)}"></label>`).join('')).join('');
+ prefill();
+ const last=M.log[M.log.length-1];
+ if(!last){$('status').textContent=`Plan saved (${M.start}). Come back next month.`;$('why').textContent='';$('prog').innerHTML='';return}
+ const e=expected(months(M.start,last.month)),diff=last.total-e.mid,saving=M.log.reduce((t,x)=>t+x.paid-x.due,0);
+ const streak=M.log.length>=3&&M.log.slice(-3).every(x=>x.due>0&&x.paid<x.due*.9),low=score!==null&&score<read('minc');
+ $('status').textContent=low||streak?'❌ Action needed':last.total<e.weak?'❌ Behind':diff<-.05*e.mid?'⚠️ Keep watching':diff>.05*e.mid?'✅ Ahead':'✅ On track';
+ $('why').textContent=`You have ${num(last.total)}; the plan expected about ${num(e.mid)}. Of the ${num(Math.abs(diff))} ${diff<0?'shortfall':'extra'}, saving accounts for ${saving<0?'−':'+'}${num(Math.abs(saving))} and markets and other changes for ${diff-saving<0?'−':'+'}${num(Math.abs(diff-saving))}.`+(low?' Your confidence score is below your minimum.':'')+(streak?' You have saved less than planned three checks running.':'');
+ const n=Math.max(12,months(M.start,last.month)),pts=Array.from({length:n+1},(_,m)=>expected(m));
+ const max=Math.max(...pts.map(p=>p.mid),...M.log.map(x=>x.total),1)*1.1,X=m=>52+m/n*296,Y=v=>160-v/max*145;
+ const line=(k,col,d)=>`<polyline points="${pts.map((p,m)=>X(m)+','+Y(p[k]))}" fill="none" stroke="${col}" stroke-width="2" stroke-dasharray="${d}"/>`;
+ $('prog').innerHTML=[0,.5,1].map(k=>`<line x1="52" x2="348" y1="${Y(max*k)}" y2="${Y(max*k)}" stroke="var(--line)"/><text x="46" y="${Y(max*k)+4}" text-anchor="end">${short(max*k)}</text>`).join('')+line('mid','var(--sea)','0')+line('weak','#d6453d','5 3')+M.log.map(x=>`<circle cx="${X(months(M.start,x.month))}" cy="${Y(x.total)}" r="5" fill="var(--sun)"/>`).join('')+`<text x="52" y="176">${M.start}</text><text x="348" y="176" text-anchor="end">${n} months on</text>`}
+$('saveplan').onclick=()=>{
+ if(M&&!armed){armed=true;return track()}
+ armed=false;M={start:nowMonth(),pots:snapshot(),log:[]};const ok=store();track();
+ if(!ok)$('why').textContent='This browser would not save. Copy a backup below.'};
+$('savecheck').onclick=()=>{
+ const month=$('month').value||nowMonth();
+ if(!/^\d{4}-\d\d$/.test(month)||month<M.start){$('why').textContent='Choose a month on or after '+M.start+'.';return}
+ let total=0;people().forEach(i=>KEYS.forEach(([k])=>{const v=read('now_'+k+i);total+=v;$(k+i).value=v}));
+ const log=M.log.filter(x=>x.month!==month),prev=log.filter(x=>x.month<month).pop();
+ const due=(M.pots.inAdd+M.pots.cashAdd)*months(prev?prev.month:M.start,month);
+ log.push({month,total,paid:read('paid'),due});M.log=log.sort((a,b)=>a.month.localeCompare(b.month));
+ store();run()};
+$('month').value=nowMonth();
+$('month').onchange=()=>M&&prefill();
+$('copy').onclick=()=>{$('backup').value=JSON.stringify({plan:JSON.parse(localStorage.getItem('ukplan2')||'null'),track:M});$('backup').select();try{navigator.clipboard.writeText($('backup').value)}catch(e){}$('bmsg').textContent='Backup ready. Paste it somewhere safe.'};
+$('restore').onclick=()=>{try{const b=JSON.parse($('backup').value);if(!b.plan||(b.track&&!valid(b.track)))throw 0;
+ localStorage.setItem('ukplan2',JSON.stringify(b.plan));if(b.track)localStorage.setItem('uktrack',JSON.stringify(b.track));location.reload()}catch(e){$('bmsg').textContent='That backup could not be read.'}};
+</script>
+</body>
+</html>
